@@ -142,6 +142,7 @@ function nav() {
               lessonIndex === current ? "active" : ""
             } ${done.has(lessonIndex) ? "done" : ""}"
             data-j="${lessonIndex}"
+            onclick="go(${lessonIndex})"
           >
             <span class="num">
               ${done.has(lessonIndex) ? "✓" : lessonIndex + 1}
@@ -154,18 +155,7 @@ function nav() {
   `).join("");
 }
 
-// Detectar los clics en las lecciones de la barra lateral.
-$("#nav").addEventListener("click", function (event) {
-  const button = event.target.closest("button[data-j]");
-
-  if (!button || !$("#nav").contains(button)) return;
-
-  const lessonIndex = Number(button.dataset.j);
-
-  if (Number.isInteger(lessonIndex)) {
-    go(lessonIndex);
-  }
-});
+// Cada botón de la barra lateral llama directamente a go(indice).
 function route(){$("#route").innerHTML=modules.map((m,i)=>{let ids=lessons.map((l,j)=>l.moduleIndex===i?j:-1).filter(j=>j>=0);return `<div class="routeitem"><span class="dot">${ids.every(j=>done.has(j))?"✓":i+1}</span><div><b>${esc(m.title)}</b><small>${ids.filter(j=>done.has(j)).length} de ${ids.length} lecciones</small></div></div>`}).join("")}
 function render(){let l=lessons[current];$("#crumb").textContent="Inicio / "+l.module;$("#module").textContent="Módulo "+l.moduleNumber;$("#time").textContent=l.project?"20–35 min":"10–14 min";$("#counter").textContent=`Lección ${current+1} de ${lessons.length}`;$("#mark").textContent=done.has(current)?"✓ Lección completada":"✓ Marcar completada";$("#hero").classList.toggle("hidden",current!==0);let out=`<h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p><h3>${l.project?"Proyecto práctico":"Concepto clave"}</h3><p>${esc(l.body)}</p>`;
 if(l.code)out+=`<div class="code"><small>Ejemplo de código</small><button data-copy>Copiar código</button><pre>${esc(l.code.replace(/\\n/g,"\n"))}</pre></div>`;
