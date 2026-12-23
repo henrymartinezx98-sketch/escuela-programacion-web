@@ -128,39 +128,21 @@ function updateProgress(){let p=Math.round(done.size/lessons.length*100);$("#pct
 function toast(t){$("#toast").textContent=t;$("#toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").style.display="none",1800)}
 function nav() {
   let index = 0;
-
   $("#nav").innerHTML = modules.map((module, moduleIndex) => `
     <div class="group">
       <h4>${moduleIndex + 1}. ${esc(module.title)}</h4>
       ${module.lessons.map(lesson => {
         const lessonIndex = index++;
-
         return `
-          <button
-            type="button"
-            class="navitem ${
-              lessonIndex === current ? "active" : ""
-            } ${done.has(lessonIndex) ? "done" : ""}"
-            data-j="${lessonIndex}"
-          >
-            <span class="num">
-              ${done.has(lessonIndex) ? "✓" : lessonIndex + 1}
-            </span>
+          <button type="button"
+            class="navitem ${lessonIndex === current ? "active" : ""} ${done.has(lessonIndex) ? "done" : ""}"
+            data-lesson-index="${lessonIndex}">
+            <span class="num">${done.has(lessonIndex) ? "✓" : lessonIndex + 1}</span>
             ${esc(lesson[0])}
-          </button>
-        `;
+          </button>`;
       }).join("")}
     </div>
   `).join("");
-
-  // Conectar los botones después de crearlos en el DOM.
-  // Así no dependemos de atributos onclick escritos dentro del HTML.
-  $("#nav").querySelectorAll("button.navitem[data-j]").forEach(button => {
-    button.addEventListener("click", () => {
-      const lessonIndex = Number(button.dataset.j);
-      if (Number.isInteger(lessonIndex)) go(lessonIndex);
-    });
-  });
 }
 function route(){$("#route").innerHTML=modules.map((m,i)=>{let ids=lessons.map((l,j)=>l.moduleIndex===i?j:-1).filter(j=>j>=0);return `<div class="routeitem"><span class="dot">${ids.every(j=>done.has(j))?"✓":i+1}</span><div><b>${esc(m.title)}</b><small>${ids.filter(j=>done.has(j)).length} de ${ids.length} lecciones</small></div></div>`}).join("")}
 function render(){let l=lessons[current];$("#crumb").textContent="Inicio / "+l.module;$("#module").textContent="Módulo "+l.moduleNumber;$("#time").textContent=l.project?"20–35 min":"10–14 min";$("#counter").textContent=`Lección ${current+1} de ${lessons.length}`;$("#mark").textContent=done.has(current)?"✓ Lección completada":"✓ Marcar completada";$("#hero").classList.toggle("hidden",current!==0);let out=`<h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p><h3>${l.project?"Proyecto práctico":"Concepto clave"}</h3><p>${esc(l.body)}</p>`;
@@ -173,6 +155,15 @@ $("#content").innerHTML=out;nav();route();updateProgress();$("#content").querySe
 if($("#content [data-copy]"))$("#content [data-copy]").onclick=async()=>{try{await navigator.clipboard.writeText(l.code.replace(/\\n/g,"\n"));toast("Código copiado")}catch(e){toast("Selecciona el código y cópialo")}};
 if($("#update")){let upd=()=>$("#preview").srcdoc=$("#editor").value;$("#update").onclick=()=>{upd();toast("Vista previa actualizada")};upd()}}
 function go(i){current=Math.max(0,Math.min(lessons.length-1,i));save();render();window.scrollTo({top:0,behavior:"smooth"})}
+// Navegación delegada: funciona para todos los botones de lecciones, incluso al pulsar el número o el texto.
+document.getElementById("nav").addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-lesson-index]");
+  if (!button || !this.contains(button)) return;
+  const index = Number(button.getAttribute("data-lesson-index"));
+  if (Number.isInteger(index) && index >= 0 && index < lessons.length) {
+    go(index);
+  }
+});
 $("#mark").onclick=()=>{done.has(current)?done.delete(current):done.add(current);save();render();toast(done.has(current)?"Lección completada":"Progreso actualizado")};$("#prev").onclick=()=>go(current-1);$("#next").onclick=()=>current<lessons.length-1?go(current+1):go(0);
 $("#continue").onclick=()=>{if(done.size){let n=lessons.findIndex((l,i)=>!done.has(i));if(n>=0)current=n}$("#hero").classList.add("hidden");save();render();$("#content").scrollIntoView({behavior:"smooth"})};
 $("#reset").onclick=()=>{if(confirm("¿Borrar el progreso de este curso en este navegador?")){done.clear();Object.keys(answers).forEach(k=>delete answers[k]);current=0;save();render();toast("Progreso reiniciado")}};
