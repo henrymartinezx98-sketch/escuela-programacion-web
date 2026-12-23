@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proyecto 2: Catálogo · Escuela Web</title><style>
+:root{--primary:#635bdb;--ink:#20243a;--muted:#687087;--line:#e5e8f0;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial,sans-serif}
+header{background:#25214f;color:white;padding:18px max(16px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}main{max-width:1080px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#28224f,#635bdb);color:white;padding:28px;border-radius:16px;margin-bottom:18px}.hero p{color:#e5e2ff;max-width:680px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #cfd4e2;border-radius:8px;padding:11px;font:inherit;background:white;color:var(--ink)}label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
+button,.button{border:0;border-radius:8px;background:var(--primary);color:white;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.button.secondary{background:white;border:1px solid var(--line);color:var(--ink)}button.danger{background:#b93f50}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:#eeecff;color:#5146b6;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:14px;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f0efff}footer{text-align:center;color:var(--muted);font-size:12px;padding:26px}
+@media(max-width:600px){header{padding:15px}main{margin:14px auto}.hero{padding:20px}.card,.panel{padding:14px}table{display:block;overflow-x:auto}}
+</style></head><body><header><a href="../index.html"><b>&lt;/&gt; Escuela Web desde Cero</b></a><a class="button secondary" href="../index.html">← Volver al curso</a></header><main>
+<section class="hero"><span class="pill">Proyecto 2 · Búsqueda y filtros</span><h1>Catálogo de productos</h1><p>Busca artículos por nombre o categoría. Los productos son datos de ejemplo y puedes editarlos en el código.</p></section>
+<section class="panel"><label for="search">Buscar producto</label><input id="search" type="search" placeholder="Ej.: martillo"><label for="category">Categoría</label><select id="category"><option value="">Todas las categorías</option><option>Herramientas</option><option>Electricidad</option><option>Plomería</option></select><p id="summary" class="muted"></p><div id="products" class="grid"></div></section>
+</main><footer>Proyecto práctico · Funciona en tu navegador · Escuela Web desde Cero</footer><script>
+const products=[
+ {name:"Martillo",category:"Herramientas",price:12.50,description:"Herramienta manual de uso general."},
+ {name:"Destornillador",category:"Herramientas",price:6.25,description:"Para apretar y aflojar tornillos."},
+ {name:"Cinta métrica",category:"Herramientas",price:8.00,description:"Para medir distancias."},
+ {name:"Bombillo LED",category:"Electricidad",price:4.75,description:"Iluminación de bajo consumo."},
+ {name:"Cinta aislante",category:"Electricidad",price:2.25,description:"Accesorio para trabajos eléctricos."},
+ {name:"Codo roscado",category:"Plomería",price:1.80,description:"Pieza de conexión de ejemplo."}
+];
+const money=n=>new Intl.NumberFormat("es",{style:"currency",currency:"USD"}).format(n);
+function draw(){const q=document.querySelector("#search").value.trim().toLowerCase(),cat=document.querySelector("#category").value;
+ const found=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+ document.querySelector("#summary").textContent=found.length+" producto(s) encontrado(s).";
+ document.querySelector("#products").innerHTML=found.length?found.map(p=>`<article class="card"><span class="pill">${p.category}</span><h3>${p.name}</h3><p>${p.description}</p><b>${money(p.price)}</b></article>`).join(""):"<p>No hay coincidencias. Prueba otra búsqueda.</p>";
+}
+document.querySelector("#search").addEventListener("input",draw);document.querySelector("#category").addEventListener("change",draw);draw();
+</script></body></html>

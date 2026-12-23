@@ -1,0 +1,11 @@
+Ideas de proyectos para las siguientes versiones:
+1. Página personal adaptable.
+2. Catálogo de productos con filtros.
+3. Formulario de contacto con validación.
+4. Lista de tareas.
+5. Inventario básico con búsqueda y alertas de existencias.
+6. Sitio de varias páginas.
+7. Blog estático.
+8. Panel de datos con gráficos.
+9. Aplicación con API pública.
+10. Aplicación con backend y base de datos (requiere servidor).

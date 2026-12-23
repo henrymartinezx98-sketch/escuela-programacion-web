@@ -1,0 +1,49 @@
+# Escuela Web desde Cero — versión completa inicial
+
+Escuela interactiva en español para aprender desarrollo web desde cero, con:
+- Curso guiado de HTML, CSS, JavaScript y proyectos.
+- Cuestionarios y seguimiento del progreso en el navegador.
+- Laboratorio de código con vista previa local.
+- Buscador integrado que abre resultados de Google, DuckDuckGo, MDN, GitHub, Stack Overflow o YouTube.
+- Modo de consulta libre para investigar temas fuera del orden del curso.
+- Diseño adaptable para Android y Windows.
+
+## Cómo abrirla
+1. Descomprime `Escuela_Web_Completa.zip`.
+2. Abre la carpeta `Escuela_Web_Completa`.
+3. Pulsa `index.html` para abrirlo en Chrome, Edge o Firefox.
+4. En Android, extrae el ZIP con la aplicación de archivos y abre `index.html` con un navegador compatible.
+
+## Importante sobre el buscador
+Esta versión no usa una API de búsqueda ni importa resultados dentro de la página: abre una pestaña nueva con los resultados del proveedor elegido. Es una solución sencilla que funciona sin claves de API y evita guardar credenciales. Para mostrar resultados dentro de la propia página se necesitaría integrar una API de búsqueda o un backend y configurar sus credenciales de forma segura.
+
+## Guardado del progreso
+El progreso se guarda en `localStorage` del navegador. No se sincroniza automáticamente entre Android y Windows. Para sincronizar, compartir el curso entre varios usuarios o crear cuentas se necesita almacenamiento remoto y un backend.
+
+## Publicar en GitHub Pages
+1. Crea una cuenta en GitHub si no tienes una.
+2. Crea un repositorio nuevo.
+3. Sube `index.html` y las carpetas del proyecto.
+4. En la configuración del repositorio abre **Pages** y selecciona la rama y la carpeta que contienen `index.html`.
+5. Espera a que GitHub Pages publique la dirección de tu sitio.
+
+Consulta la documentación oficial: https://docs.github.com/en/pages
+
+## Próximas ampliaciones recomendadas
+- Más lecciones completas con práctica corregida.
+- Proyectos con archivos separados HTML/CSS/JS.
+- Guardado exportable/importable del progreso.
+- Modo examen, certificados locales y glosario.
+- Backend seguro para cuentas, sincronización y cursos compartidos.
+
+Este paquete es una base funcional de aprendizaje; no incluye cuentas, servidor ni base de datos.
+
+
+## Nuevos proyectos prácticos incluidos
+- `proyectos/01-portafolio.html`: portafolio personal.
+- `proyectos/02-catalogo.html`: catálogo con búsqueda y filtro.
+- `proyectos/03-inventario.html`: inventario local con cálculo de existencias.
+- `proyectos/04-lista-tareas.html`: lista de tareas con persistencia local.
+
+## Exportar e importar progreso
+Usa los botones de la cabecera para descargar tu progreso en un archivo JSON e importarlo después en otro dispositivo. Copia ese archivo entre Windows y Android manualmente. La importación reemplaza el progreso local actual.

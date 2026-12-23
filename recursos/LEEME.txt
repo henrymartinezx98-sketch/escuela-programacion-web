@@ -1,0 +1,8 @@
+Recursos recomendados:
+- MDN en español: https://developer.mozilla.org/es/docs/Learn_web_development
+- W3Schools: https://www.w3schools.com/
+- web.dev Learn: https://web.dev/learn
+- CodePen: https://codepen.io/
+- GitHub Pages: https://pages.github.com/
+
+Usa el buscador integrado en index.html para buscar un tema concreto.

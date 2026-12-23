@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web desde Cero — Escuela de Desarrollo Web</title>
+<style>
+:root{--p:#6c5ce7;--ink:#22243a;--muted:#777d94;--line:#e8e9f1;--bg:#f6f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}header{background:white;padding:18px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}.logo{font-size:20px;font-weight:bold}.logo span{background:var(--p);color:white;padding:8px;border-radius:8px;margin-right:8px}button{border:1px solid var(--line);background:white;border-radius:8px;padding:10px 13px;cursor:pointer;font-weight:bold;color:#5e6378}button:hover{border-color:var(--p);color:var(--p)}.primary{background:var(--p);color:white;border-color:var(--p)}.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 65px)}aside{background:white;padding:22px 16px;border-right:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:1.4px;color:#9992d9;font-weight:bold}.progress{padding:13px;background:#f7f5ff;border-radius:10px;margin:15px 0}.flex{display:flex;justify-content:space-between;font-size:12px}.track{height:6px;background:#e4dfff;border-radius:6px;margin:10px 0}.track span{display:block;height:100%;width:0;background:var(--p);border-radius:6px}.progress small{color:var(--muted)}nav h4{font-size:10px;color:#969bad;text-transform:uppercase;margin:18px 8px 7px}.navitem{display:block;width:100%;text-align:left;background:transparent;border:0;font-size:12px;margin:2px 0}.navitem.active{background:#f0edff;color:var(--p)}.num{display:inline-grid;place-items:center;background:#f0f1f7;border-radius:5px;min-width:24px;padding:5px;margin-right:8px}.navitem.done .num{background:#dcf7eb;color:#16845e}main{padding:25px;max-width:1500px;width:100%;margin:auto}.hero{background:linear-gradient(110deg,#25214f,#6252c9);color:white;padding:32px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;min-height:220px}.hero h1{font-size:34px;line-height:1.1;margin:15px 0}.hero h1 span{color:#c8beff}.hero p{max-width:480px;line-height:1.6;color:#e0dcf8;font-size:13px}.hero .primary{background:white;color:#5546b7}.art{font:14px monospace;background:#19182f;padding:24px;border:1px solid #8276dc;border-radius:13px;box-shadow:0 15px 30px #16132b77;color:#d8d7ff;transform:rotate(-3deg);min-width:260px}.art b{color:#f69ec3}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.stats article{background:white;border:1px solid var(--line);border-radius:10px;padding:15px}.stats b,.stats small{display:block}.stats small{font-size:11px;color:var(--muted);margin-top:5px}.columns{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}.lesson,.rail section{background:white;border:1px solid var(--line);border-radius:12px;padding:21px}.lessonhead{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}.lessonhead small{color:var(--muted)}.pill{display:inline-block;background:#f0edff;color:var(--p);padding:5px 8px;border-radius:5px;font-size:11px;margin-top:8px}h2{font-size:26px;margin:0 0 12px}h3{font-size:17px;margin:24px 0 8px}#content p,#content li{line-height:1.8;color:#60667d;font-size:14px}.code{background:#202036;color:#e6e5fa;border-radius:9px;padding:16px;overflow:auto;margin:14px 0}.code pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 monospace}.callout,.project{padding:15px;background:#f7f5ff;border:1px solid #e7e1ff;border-radius:9px;margin:16px 0;color:#5e54a9;line-height:1.7}.project{background:#faf9ff;color:#5d6279}.options{display:grid;gap:8px}.option{text-align:left;font-weight:normal}.option.correct{background:#e4f8ed;border-color:#9cdec0;color:#167c55}.option.wrong{background:#fff0ed;border-color:#efb1a7;color:#b84d42}.feedback{font-size:12px;color:var(--muted)}.editor{width:100%;height:170px;font:12px/1.6 monospace;padding:12px;border:1px solid var(--line);border-radius:8px}.preview{width:100%;height:220px;border:1px solid var(--line);border-radius:8px}.lessonfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px;margin-top:25px}.lessonfoot small{color:var(--muted)}.rail{display:grid;gap:13px}.rail section{padding:16px}.rail h3{margin:0 0 13px;font-size:14px}.routeitem{display:flex;gap:9px;margin:13px 0}.dot{background:#f0edff;color:var(--p);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex-shrink:0}.routeitem b{font-size:12px}.routeitem small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.hidden{display:none!important}footer{padding:22px 0;color:#9b9fb0;font-size:11px;display:flex;justify-content:space-between}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252343;color:white;padding:11px 16px;border-radius:8px;display:none}@media(max-width:900px){.layout{grid-template-columns:220px 1fr}.columns{grid-template-columns:1fr}.rail{grid-template-columns:repeat(3,1fr)}.art{display:none}}@media(max-width:650px){header{padding:13px;gap:8px}.logo{font-size:15px}.layout{display:block}aside{padding:12px;border-right:0;border-bottom:1px solid var(--line)}#nav{display:flex;overflow:auto;gap:8px}.group{display:contents}.group h4{display:none}.navitem{width:auto;min-width:max-content}.hero{padding:22px}.hero h1{font-size:27px}main{padding:12px}.stats{gap:6px}.stats article{padding:9px}.stats small{font-size:9px}.lesson{padding:15px}.lessonhead{flex-direction:column}.rail{grid-template-columns:1fr}.lessonfoot button{padding:8px;font-size:11px}.lessonfoot small{font-size:10px}}
+
+.resource-center{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
+.resource-center h2{font-size:22px}.resource-center p{line-height:1.7;color:var(--muted);font-size:13px}
+.resource-search{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:9px;margin:14px 0}
+.resource-search input,.resource-search select,.free-search input,.free-search select{min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff;color:var(--ink);font:inherit}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.resource-card{border:1px solid var(--line);border-radius:10px;padding:13px;text-decoration:none;color:var(--ink);display:block}
+.resource-card b{display:block;margin-bottom:5px}.resource-card small{color:var(--muted);line-height:1.5;display:block}
+.resource-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.resource-tabs button.active{background:#f0edff;color:var(--p);border-color:#c8beff}
+.free-search{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:9px}
+.notice{background:#fff8e7;border:1px solid #f3e2ad;color:#755a16;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:12px}
+.topic-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.topic-chips button{font-weight:normal}
+@media(max-width:800px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-search,.free-search{grid-template-columns:1fr}.resource-search button,.free-search button{width:100%}}
+@media(max-width:480px){.resource-grid{grid-template-columns:1fr}.resource-center{padding:14px}}
+
+</style></head><body>
+<header><div class="logo"><span>&lt;/&gt;</span>Web desde <b style="color:#6c5ce7">Cero</b></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" onclick="document.getElementById('recursos').scrollIntoView({behavior:'smooth'})">🔎 Recursos</button><button type="button" onclick="document.getElementById('consulta').scrollIntoView({behavior:'smooth'})">Consulta libre</button><button type="button" id="exportProgress">Exportar progreso</button><button type="button" id="importProgress">Importar progreso</button><input id="progressFile" type="file" accept="application/json,.json" hidden><button id="reset">Reiniciar progreso</button></div></header>
+<div class="layout"><aside><div class="eyebrow">TU RUTA DE APRENDIZAJE</div><div class="progress"><div class="flex"><b>Progreso del curso</b><b id="pct">0%</b></div><div class="track"><span id="bar"></span></div><small id="count">0 de 21 lecciones completadas</small></div><nav id="nav"></nav></aside>
+<main><section class="hero" id="hero"><div><div class="eyebrow">CURSO COMPLETO · NIVEL INICIAL</div><h1>Construye tu primera<br><span>página web.</span></h1><p>Aprende desde cero con explicaciones sencillas, ejemplos, ejercicios y proyectos prácticos. No necesitas experiencia previa.</p><button class="primary" id="continue">Comenzar a aprender →</button></div><div class="art"><b>&lt;h1&gt;</b> Hola, mundo <b>&lt;/h1&gt;<br><br><span style="color:#8ce2bc">color</span>: #6c5ce7;<br><br><span style="color:#8dc8ff">function</span> crearWeb() {<br>&nbsp; aprender();<br>}</div></section>
+<section class="stats"><article><b>📚 21 lecciones</b><small>Explicadas paso a paso</small></article><article><b>🛠️ 6 proyectos</b><small>De la teoría a la práctica</small></article><article><b>✓ Cuestionarios</b><small>Comprueba lo aprendido</small></article></section>
+
+
+<section class="resource-center" id="taller">
+  <div class="eyebrow">TALLER PRÁCTICO</div>
+  <h2>🛠️ Proyectos para abrir y modificar</h2>
+  <p>Estos son proyectos independientes: puedes abrirlos, usarlos como ejemplo y estudiar su código. En Windows puedes editarlos con un editor de texto o Visual Studio Code; en Android, con un editor de código compatible.</p>
+  <div class="resource-grid">
+    <a class="resource-card" href="proyectos/01-portafolio.html"><b>1. Portafolio personal ↗</b><small>Practica estructura HTML, secciones, enlaces y diseño adaptable.</small></a>
+    <a class="resource-card" href="proyectos/02-catalogo.html"><b>2. Catálogo con buscador ↗</b><small>Filtra productos por nombre y categoría usando JavaScript.</small></a>
+    <a class="resource-card" href="proyectos/03-inventario.html"><b>3. Inventario básico ↗</b><small>Registra artículos, calcula el valor del stock y detecta existencias bajas.</small></a>
+    <a class="resource-card" href="proyectos/04-lista-tareas.html"><b>4. Lista de tareas ↗</b><small>Añade, completa y elimina tareas con guardado local.</small></a>
+  </div>
+  <div class="notice"><b>Nota:</b> los proyectos guardan algunos datos en el navegador de ese dispositivo. No son todavía aplicaciones multiusuario ni sustituyen una base de datos de producción.</div>
+</section>
+
+<section class="resource-center" id="recursos">
+  <div class="eyebrow">BIBLIOTECA CON INTERNET</div>
+  <h2>🔎 Buscar ejemplos y documentación</h2>
+  <p>Busca ejemplos reales sin salir de esta escuela de forma complicada. Escribe el tema y elige un sitio. La búsqueda se abrirá en una pestaña nueva; esta versión no necesita una clave de API.</p>
+  <form class="resource-search" id="resourceSearch">
+    <input id="resourceQuery" type="search" placeholder="Ej.: menú adaptable con CSS" aria-label="Tema para buscar" required>
+    <select id="resourceProvider" aria-label="Sitio donde buscar">
+      <option value="google">Google</option>
+      <option value="duck">DuckDuckGo</option>
+      <option value="mdn">MDN Web Docs</option>
+      <option value="github">GitHub</option>
+      <option value="stackoverflow">Stack Overflow</option>
+      <option value="youtube">YouTube</option>
+    </select>
+    <button class="primary" type="submit">Buscar en Internet ↗</button>
+  </form>
+  <div class="topic-chips">
+    <button type="button" data-topic="HTML desde cero ejemplos">HTML desde cero</button>
+    <button type="button" data-topic="CSS diseño adaptable móvil ejemplos">CSS adaptable</button>
+    <button type="button" data-topic="JavaScript para principiantes ejercicios">JavaScript</button>
+    <button type="button" data-topic="formulario HTML validación JavaScript">Formularios</button>
+    <button type="button" data-topic="GitHub Pages publicar página HTML">Publicar una web</button>
+  </div>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://developer.mozilla.org/es/docs/Learn_web_development" target="_blank" rel="noopener"><b>📘 MDN en español</b><small>Lecciones, referencias y ejercicios de HTML, CSS y JavaScript.</small></a>
+    <a class="resource-card" href="https://www.w3schools.com/" target="_blank" rel="noopener"><b>🧪 W3Schools</b><small>Ejemplos cortos que puedes probar y modificar.</small></a>
+    <a class="resource-card" href="https://web.dev/learn" target="_blank" rel="noopener"><b>🌐 web.dev</b><small>Aprende diseño adaptable, accesibilidad y buenas prácticas.</small></a>
+    <a class="resource-card" href="https://codepen.io/" target="_blank" rel="noopener"><b>✍️ CodePen</b><small>Experimenta con HTML, CSS y JavaScript en línea.</small></a>
+    <a class="resource-card" href="https://github.com/" target="_blank" rel="noopener"><b>🗂️ GitHub</b><small>Guarda proyectos y revisa ejemplos de otras personas.</small></a>
+    <a class="resource-card" href="https://pages.github.com/" target="_blank" rel="noopener"><b>🚀 GitHub Pages</b><small>Guía para publicar una página estática en Internet.</small></a>
+  </div>
+  <div class="notice"><b>Consejo de seguridad:</b> no copies a ciegas. Lee el ejemplo, comprueba quién lo publicó y evita pegar contraseñas, claves privadas o código desconocido que solicite permisos. Algunos ejemplos de Internet pueden estar desactualizados.</div>
+</section>
+
+<section class="resource-center" id="consulta">
+  <div class="eyebrow">MODO LIBRE</div>
+  <h2>🧭 Consulta libre por tema</h2>
+  <p>Utiliza este espacio cuando quieras investigar algo fuera del orden de las lecciones. Puedes buscar una duda, una idea de proyecto o un error que te aparezca.</p>
+  <form class="free-search" id="freeSearch">
+    <input id="freeQuery" type="search" placeholder="¿Qué quieres aprender o qué error te aparece?" aria-label="Consulta libre" required>
+    <select id="freeKind" aria-label="Tipo de consulta">
+      <option value="general">Explicación general</option>
+      <option value="example">Ejemplos de código</option>
+      <option value="error">Solucionar un error</option>
+      <option value="project">Ideas de proyectos</option>
+    </select>
+    <button class="primary" type="submit">Consultar ↗</button>
+  </form>
+  <div class="notice">Esta búsqueda abre resultados externos; no importa automáticamente el contenido de esas páginas dentro del curso. Si quieres que te explique un resultado, vuelve a ChatGPT y comparte el enlace o el texto relevante.</div>
+</section>
+
+<div class="columns"><article class="lesson"><div class="lessonhead"><div><small id="crumb">Inicio / Introducción</small><br><span class="pill" id="module">Módulo 1</span> <small id="time">10 min</small></div><button id="mark">✓ Marcar completada</button></div><div id="content"></div><div class="lessonfoot"><button id="prev">← Anterior</button><small id="counter">Lección 1 de 21</small><button class="primary" id="next">Siguiente →</button></div></article><aside class="rail"><section><h3>🧭 Tu ruta</h3><div id="route"></div></section><section><h3>✨ Recuerda</h3><p style="color:#777d94;line-height:1.7;font-size:12px">Equivocarte es parte de programar. Lee el error, cambia una cosa y prueba otra vez.</p></section><section><h3>⌨️ Atajos útiles</h3><p style="font-size:11px"><kbd>Ctrl</kbd> + <kbd>S</kbd> · Guardar</p><p style="font-size:11px"><kbd>Ctrl</kbd> + <kbd>Z</kbd> · Deshacer</p><p style="font-size:11px"><kbd>F5</kbd> · Actualizar</p></section></aside></div><footer>Web desde Cero · Aprende, practica y crea.<span>Progreso guardado en este navegador y dispositivo.</span></footer></main></div><div id="toast" role="status"></div>
+<script>
+const modules=[
+{title:"Primeros pasos",lessons:[
+["Bienvenido al desarrollo web","Una página web es un documento que el navegador recibe y muestra. Aprender a crearla consiste en organizar contenido, darle diseño y añadir comportamiento.","HTML crea la estructura, CSS define el aspecto y JavaScript añade interactividad. No necesitas matemáticas avanzadas: practica, observa y corrige.","¿Cuál es el objetivo de HTML?",["Dar estructura al contenido","Conectar el ordenador a Internet","Crear contraseñas"],0,"HTML organiza títulos, párrafos, imágenes, enlaces y formularios."],
+["Cómo funciona Internet","El navegador solicita archivos a un servidor y los interpreta. Una web sencilla puede funcionar localmente sin publicarse en Internet.","Navegador: programa que muestra la página. Servidor: servicio que entrega archivos. URL: dirección. Dominio: nombre fácil de recordar. Hosting: servicio donde se alojan los archivos.","¿Qué hace el navegador?",["Interpreta y muestra archivos web","Es siempre el servidor","Compra un dominio"],0,"Los navegadores interpretan HTML, CSS y JavaScript."],
+["Preparar archivos y carpetas","Una web básica puede tener index.html, estilos.css y script.js. Mantenerlos organizados evita errores.","Guarda cada proyecto en su propia carpeta. Usa nombres sencillos sin espacios ni tildes. Coloca imágenes en una carpeta imagenes/.","¿Qué archivo suele ser la página principal?",["index.html","inicio-final.txt","logo.png"],0,"index.html es el nombre convencional de la página principal."]] },
+{title:"HTML: estructura",lessons:[
+["Tu primer documento HTML","HTML significa HyperText Markup Language. Usa etiquetas para indicar qué representa cada parte del contenido.","DOCTYPE declara HTML moderno. head guarda metadatos y title aparece en la pestaña. body contiene lo que ve la persona. Muchas etiquetas tienen apertura y cierre.","¿Dónde va el contenido visible?",["Dentro de body","Dentro de title","Después de cerrar html"],0,"El contenido visible suele ir dentro de body.",'<!DOCTYPE html>\\n<html lang="es">\\n<head>\\n  <meta charset="UTF-8">\\n  <title>Mi primera web</title>\\n</head>\\n<body>\\n  <h1>¡Hola, mundo!</h1>\\n  <p>Estoy aprendiendo HTML.</p>\\n</body>\\n</html>'],
+["Títulos, párrafos y listas","Los títulos organizan la información. Usa h1 para el título principal, h2 para secciones y h3 para subsecciones.","ul crea una lista sin numeración y ol una lista numerada. Cada elemento se coloca dentro de li.","¿Qué etiqueta crea un elemento de lista?",["<li>","<title>","<footer>"],0,"li significa elemento de lista.",'<h1>Mi tienda</h1>\\n<p>Bienvenido a nuestra tienda.</p>\\n<h2>Productos populares</h2>\\n<ul><li>Martillo</li><li>Destornillador</li></ul>'],
+["Enlaces e imágenes","Los enlaces permiten ir a otras páginas. Las imágenes deben tener un texto alternativo útil.","href contiene el destino del enlace. src señala el archivo de imagen y alt describe la imagen cuando no se puede ver.","¿Para qué sirve el atributo alt?",["Describir la imagen","Cambiar automáticamente el tamaño","Guardar una copia"],0,"El texto alternativo ayuda a entender la imagen cuando no está disponible.",'<a href="contacto.html">Contáctanos</a>\\n<img src="imagenes/logo.png" alt="Logotipo de la tienda">'],
+["Formularios y tablas","Los formularios recogen datos; las tablas muestran información en filas y columnas.","label nombra un campo. input permite escribir. Para procesar y guardar información de verdad normalmente necesitas un servicio o backend.","¿HTML por sí solo guarda automáticamente los mensajes?",["No, necesita lógica o un servicio","Sí, siempre en Internet","Solo si el botón es azul"],0,"El formulario presenta datos, pero almacenarlos requiere una solución adicional.",'<label for="correo">Tu correo</label>\\n<input id="correo" type="email">\\n<table><tr><th>Producto</th><th>Precio</th></tr><tr><td>Martillo</td><td>10 €</td></tr></table>']]},
+{title:"CSS: diseño visual",lessons:[
+["Conectar CSS y cambiar estilos","CSS controla colores, tipografías, espacios, bordes y distribución.","Una regla contiene selector, propiedad y valor. Usa colores con buen contraste para facilitar la lectura.","¿Qué lenguaje se encarga del diseño visual?",["CSS","HTML","DNS"],0,"CSS se encarga de la presentación visual.",'<link rel="stylesheet" href="estilos.css">\\nbody { font-family: Arial; background: #f4f6fb; color: #22243a; }\\nh1 { color: #6c5ce7; }'],
+["Clases e identificadores","Los selectores indican qué elementos reciben estilo. Las clases se reutilizan y los identificadores suelen ser únicos.","En HTML se escribe class=\"aviso\" e id=\"contacto\". En CSS, la clase comienza con punto y el identificador con almohadilla.","¿Cómo seleccionas la clase tarjeta?",[".tarjeta","#tarjeta","tarjeta()"],0,"El punto selecciona una clase en CSS.",'<p class="aviso">Oferta especial</p>\\n.aviso { background: #fff0d8; padding: 12px; }'],
+["Modelo de caja y espacios","Cada elemento se comporta como una caja. Entender contenido, relleno, borde y margen ayuda a controlar el espacio.","Padding es espacio interior, border es el borde y margin es el espacio exterior. box-sizing: border-box simplifica tamaños.","¿Qué propiedad crea espacio dentro del borde?",["padding","margin","font-weight"],0,"padding es espacio interior; margin es espacio exterior.",'* { box-sizing: border-box; }\\n.tarjeta { padding: 18px; border: 1px solid #ddd; margin: 12px; border-radius: 12px; }'],
+["Diseño adaptable a móviles","Una web adaptable cambia su distribución según la pantalla. Diseña estructuras flexibles y evita depender de anchos fijos grandes.","Flexbox distribuye elementos en filas o columnas. Grid organiza filas y columnas. @media permite cambiar estilos según el ancho de pantalla.","¿Qué técnica adapta estilos a diferentes pantallas?",["Media queries","Solo saltos de línea","Cambiar el nombre del archivo"],0,"Las media queries aplican estilos según condiciones como el ancho.",'.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }\\n@media (max-width: 600px) { h1 { font-size: 1.7rem; } }']]},
+{title:"JavaScript: interacción",lessons:[
+["Variables y tipos de datos","JavaScript permite responder a clics, calcular valores y actualizar contenido. Una variable representa un dato.","Usa const cuando no vayas a reasignar la variable y let cuando necesites cambiar su valor. String es texto, Number es número y Boolean es verdadero o falso.","¿Cuál declaras normalmente con const?",["Un valor que no vas a reasignar","Una variable que siempre debe cambiar","Una etiqueta HTML"],0,"const impide reasignar el nombre de la variable.",'const nombre = "Ana";\\nlet puntos = 0;\\npuntos = puntos + 1;\\nconsole.log(nombre, puntos);'],
+["Condiciones y funciones","Las condiciones eligen qué hacer según una situación. Las funciones reúnen instrucciones para reutilizarlas.","if ejecuta un bloque si la condición es verdadera; else permite otro bloque. Una función puede devolver un resultado con return.","¿Qué palabra devuelve un resultado desde una función?",["return","style","href"],0,"return devuelve un valor y termina esa llamada.",'function saludar(nombre) { return "Hola, " + nombre; }\\nif (10 < 12) { console.log(saludar("Alex")); }'],
+["Eventos y botones","Los eventos ocurren cuando alguien pulsa un botón o escribe. JavaScript escucha eventos y reacciona.","document.querySelector busca elementos. addEventListener conecta una acción con un evento y textContent cambia el texto.","¿Qué evento reacciona a un clic?",["click","paint","color"],0,"El evento click se activa cuando se pulsa un elemento.",'document.querySelector("#saludar").addEventListener("click", () => { document.querySelector("#mensaje").textContent = "¡Hola!"; });'],
+["Arrays, objetos y datos","Los arrays guardan listas ordenadas. Los objetos agrupan propiedades relacionadas; sirven para catálogos y resultados.","catalogo[0] accede al primer elemento. .nombre lee esa propiedad. Para conservar datos tras cerrar la página necesitas almacenamiento local o backend.","¿Qué estructura guarda una lista ordenada?",["Array","Selector CSS","Etiqueta head"],0,"Un array guarda elementos ordenados y permite acceder mediante índices.",'const producto = { nombre: "Martillo", precio: 12.5 };\\nconst catalogo = [producto, { nombre: "Destornillador", precio: 6.25 }];\\nconsole.log(catalogo[0].nombre);']]},
+{title:"Proyectos reales",lessons:[
+["Proyecto 1: tarjeta personal","Construye una tarjeta con nombre, presentación y enlace de contacto. Combina HTML y CSS.","Pasos: crea index.html con título, párrafo y enlace; enlaza estilos.css; añade una clase .tarjeta; comprueba la vista móvil.","¿Qué da estilo a la tarjeta?",["Reglas CSS enlazadas","Cambiar el nombre de html","Escribir CSS como texto visible"],0,"Las reglas CSS definen la apariencia.",'<article class="tarjeta"><h1>¡Hola! Soy Alex</h1><p>Estoy aprendiendo desarrollo web.</p><a href="mailto:hola@ejemplo.com">Contactar</a></article>'],
+["Proyecto 2: catálogo de productos","Un catálogo muestra productos de manera consistente. Crea datos, tarjetas y un buscador para filtrar por nombre.","Pasos: crea seis productos con nombre y precio; muestra tarjetas; filtra por nombre; muestra un mensaje si no hay coincidencias.","¿Qué método filtra elementos de un array?",["filter()","paint()","border()"],0,"filter() crea un array con los elementos que cumplen una condición.",'const productos = [{nombre: "Martillo", precio: 12}, {nombre: "Cinta métrica", precio: 8}];\\nconst encontrados = productos.filter(p => p.nombre.toLowerCase().includes("cinta"));'],
+["Proyecto 3: formulario de contacto","Construye un formulario que valide campos y muestre confirmación local. No se enviará información a Internet.","Pasos: crea campos de nombre, correo y mensaje; marca obligatorios con required; escucha el envío; muestra confirmación y errores útiles.","¿Qué hace event.preventDefault()?",["Evita el envío tradicional del formulario","Guarda en una base de datos","Publica la web"],0,"Evita el comportamiento predeterminado para gestionar la interacción.",'formulario.addEventListener("submit", event => { event.preventDefault(); resultado.textContent = "Formulario revisado"; });'],
+["Proyecto 4: lista de tareas","Una lista permite añadir actividades, marcarlas como terminadas y eliminarlas. Practicarás eventos, arrays y DOM.","Pasos: crea un campo y botón; muestra tareas; añade opciones de completar y eliminar; como ampliación, usa localStorage.","¿Qué función añade un elemento al final de un array?",["push()","querySelector()","font-size"],0,"push() añade elementos al final de un array.",'const tareas = ["Practicar HTML", "Aprender CSS"];\\ntareas.push("Probar JavaScript");\\nconsole.log(tareas);'],
+["Proyecto 5: panel de inventario","Un panel muestra productos, cantidades y alertas de existencias bajas. Esta versión inicial funciona en el navegador y no es una base de datos compartida.","Pasos: define código, nombre, cantidad y precio; calcula cantidad × precio; alerta si el stock es bajo; crea un buscador por nombre o código.","¿Cómo se calcula el valor de existencias?",["Cantidad por precio unitario","Precio menos nombre","Código dividido entre cantidad"],0,"Multiplica las unidades disponibles por el precio unitario.",'const articulo = {codigo: "FER-001", nombre: "Martillo", cantidad: 4, precio: 12};\\nconst valorStock = articulo.cantidad * articulo.precio;\\nconst alerta = articulo.cantidad < 5;'],
+["Proyecto 6: publicar tu web","Cuando el sitio esté listo, podrás publicarlo en un hosting estático o servidor. Revisa enlaces, imágenes, accesibilidad y vista móvil.","Pasos: revisa index.html; comprueba rutas; prueba enlaces; no publiques datos privados; elige hosting y sigue sus instrucciones. Cuentas y pagos suelen requerir backend seguro.","¿Qué debes revisar antes de publicar?",["Enlaces, imágenes y vista móvil","Solamente el color de fondo","Nada: publicar corrige errores"],0,"Las pruebas previas evitan enlaces rotos y problemas de diseño.","Lista final: rutas correctas, textos alternativos, vista móvil, enlaces probados y copia de seguridad."]]}
+];
+const lessons=[];modules.forEach((m,mi)=>m.lessons.forEach((a,li)=>lessons.push({title:a[0],intro:a[1],body:a[2],quiz:{q:a[3],options:a[4],answer:a[5],explain:a[6]},code:a[7]||"",module:m.title,moduleIndex:mi,moduleNumber:mi+1,project:mi===4})));
+const KEY="webDesdeCeroCurso";let state={current:0,done:[],answers:{}};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}let current=Math.min(state.current||0,lessons.length-1),done=new Set(state.done||[]),answers=state.answers||{};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify({current,done:[...done],answers}))}catch(e){}updateProgress()}
+function updateProgress(){let p=Math.round(done.size/lessons.length*100);$("#pct").textContent=p+"%";$("#bar").style.width=p+"%";$("#count").textContent=`${done.size} de ${lessons.length} lecciones completadas`}
+function toast(t){$("#toast").textContent=t;$("#toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").style.display="none",1800)}
+function nav(){let i=0;$("#nav").innerHTML=modules.map((m,mi)=>`<div class="group"><h4>${mi+1}. ${esc(m.title)}</h4>${m.lessons.map(a=>{let j=i++;return `<button class="navitem ${j===current?"active":""} ${done.has(j)?"done":""}" data-j="${j}"><span class="num">${done.has(j)?"✓":j+1}</span>${esc(a[0])}</button>`}).join("")}</div>`).join("");$("#nav").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>go(+b.dataset.j))}
+function route(){$("#route").innerHTML=modules.map((m,i)=>{let ids=lessons.map((l,j)=>l.moduleIndex===i?j:-1).filter(j=>j>=0);return `<div class="routeitem"><span class="dot">${ids.every(j=>done.has(j))?"✓":i+1}</span><div><b>${esc(m.title)}</b><small>${ids.filter(j=>done.has(j)).length} de ${ids.length} lecciones</small></div></div>`}).join("")}
+function render(){let l=lessons[current];$("#crumb").textContent="Inicio / "+l.module;$("#module").textContent="Módulo "+l.moduleNumber;$("#time").textContent=l.project?"20–35 min":"10–14 min";$("#counter").textContent=`Lección ${current+1} de ${lessons.length}`;$("#mark").textContent=done.has(current)?"✓ Lección completada":"✓ Marcar completada";$("#hero").classList.toggle("hidden",current!==0);let out=`<h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p><h3>${l.project?"Proyecto práctico":"Concepto clave"}</h3><p>${esc(l.body)}</p>`;
+if(l.code)out+=`<div class="code"><small>Ejemplo de código</small><button data-copy>Copiar código</button><pre>${esc(l.code.replace(/\\n/g,"\n"))}</pre></div>`;
+if(l.project)out+=`<div class="project"><b>Entrega del proyecto</b><p>Construye la solución por etapas. Prueba cada cambio, comprueba que funcione en móvil y guarda una copia de tus archivos. Como ampliación, añade validaciones y mensajes de error útiles.</p></div>`;
+if(current===0)out+=`<div class="callout"><b>Recuerda:</b> HTML es la estructura, CSS es el diseño y JavaScript es la interacción.</div>`;
+if(current===13)out+=`<h3>Laboratorio HTML</h3><p>Modifica el ejemplo y observa el resultado. El laboratorio está aislado y no envía datos a Internet.</p><textarea class="editor" id="editor"><!doctype html>\\n<html lang="es"><head><meta charset="utf-8"><title>Mi página</title></head><body style="font-family:Arial;padding:20px"><h1>¡Hola!</h1><p>Estoy aprendiendo.</p><button onclick="document.querySelector('p').textContent='¡Funciona!'">Púlsame</button></body></html></textarea><p><button class="primary" id="update">Actualizar vista</button></p><iframe class="preview" id="preview" sandbox="allow-scripts" title="Vista previa"></iframe>`;
+let a=l.quiz,c=answers[current];out+=`<section class="exercise"><h3>📝 Comprueba lo aprendido</h3><p>${esc(a.q)}</p><div class="options">${a.options.map((o,i)=>`<button class="option ${c===i?(i===a.answer?"correct":"wrong"):""}" data-a="${i}" ${c!==undefined?"disabled":""}>${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}</div><p class="feedback">${c!==undefined?(c===a.answer?"¡Correcto! ":"Todavía no. ")+esc(a.explain):"Selecciona una respuesta para ver la explicación."}</p></section>`;
+$("#content").innerHTML=out;nav();route();updateProgress();$("#content").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{answers[current]=+b.dataset.a;if(+b.dataset.a===a.answer){done.add(current);toast("¡Respuesta correcta!")}save();render()});
+if($("#content [data-copy]"))$("#content [data-copy]").onclick=async()=>{try{await navigator.clipboard.writeText(l.code.replace(/\\n/g,"\n"));toast("Código copiado")}catch(e){toast("Selecciona el código y cópialo")}};
+if($("#update")){let upd=()=>$("#preview").srcdoc=$("#editor").value;$("#update").onclick=()=>{upd();toast("Vista previa actualizada")};upd()}}
+function go(i){current=Math.max(0,Math.min(lessons.length-1,i));save();render();window.scrollTo({top:0,behavior:"smooth"})}
+$("#mark").onclick=()=>{done.has(current)?done.delete(current):done.add(current);save();render();toast(done.has(current)?"Lección completada":"Progreso actualizado")};$("#prev").onclick=()=>go(current-1);$("#next").onclick=()=>current<lessons.length-1?go(current+1):go(0);
+$("#continue").onclick=()=>{if(done.size){let n=lessons.findIndex((l,i)=>!done.has(i));if(n>=0)current=n}$("#hero").classList.add("hidden");save();render();$("#content").scrollIntoView({behavior:"smooth"})};
+$("#reset").onclick=()=>{if(confirm("¿Borrar el progreso de este curso en este navegador?")){done.clear();Object.keys(answers).forEach(k=>delete answers[k]);current=0;save();render();toast("Progreso reiniciado")}};
+function openSearch(query,provider,kind=""){
+  const q = (query || "").trim();
+  if(!q) return;
+  const add = kind ? " desarrollo web programación web " + kind : " desarrollo web";
+  const full = q + add;
+  const urls = {
+    google: "https://www.google.com/search?q=",
+    duck: "https://duckduckgo.com/?q=",
+    mdn: "https://developer.mozilla.org/es/search?q=",
+    github: "https://github.com/search?q=",
+    stackoverflow: "https://stackoverflow.com/search?q=",
+    youtube: "https://www.youtube.com/results?search_query="
+  };
+  const url = (urls[provider] || urls.google) + encodeURIComponent(provider==="google"||provider==="duck" ? q : full);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+document.getElementById("resourceSearch").addEventListener("submit",function(e){
+  e.preventDefault();
+  openSearch(document.getElementById("resourceQuery").value,document.getElementById("resourceProvider").value);
+});
+document.getElementById("freeSearch").addEventListener("submit",function(e){
+  e.preventDefault();
+  const kind=document.getElementById("freeKind").value;
+  const terms={general:"explicación para principiantes",example:"ejemplos de código",error:"solución de error",project:"ideas de proyectos prácticos"}[kind];
+  openSearch(document.getElementById("freeQuery").value+" "+terms,"google");
+});
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{
+  document.getElementById("resourceQuery").value=b.dataset.topic;
+  document.getElementById("resourceSearch").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("resourceQuery").focus();
+}));
+
+
+$("#exportProgress").onclick=()=>{
+  const payload={format:"webDesdeCeroProgress",version:1,exportedAt:new Date().toISOString(),current,done:[...done],answers};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="progreso-escuela-web.json";a.click();URL.revokeObjectURL(url);
+  toast("Archivo de progreso exportado");
+};
+$("#importProgress").onclick=()=>$("#progressFile").click();
+$("#progressFile").addEventListener("change",async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(!data||data.format!=="webDesdeCeroProgress"||!Array.isArray(data.done)||typeof data.answers!=="object")throw new Error("Formato no válido");
+    const validDone=data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length);
+    const validAnswers={};for(const [k,v] of Object.entries(data.answers)){const n=Number(k);if(Number.isInteger(n)&&n>=0&&n<lessons.length&&Number.isInteger(v)&&v>=0&&v<lessons[n].quiz.options.length)validAnswers[n]=v;}
+    if(!confirm("¿Importar el progreso del archivo? Se reemplazará el progreso de este navegador."))return;
+    done=new Set(validDone);answers=validAnswers;current=Number.isInteger(data.current)?Math.max(0,Math.min(lessons.length-1,data.current)):0;save();render();toast("Progreso importado");
+  }catch(err){alert("No se pudo importar ese archivo. Usa un JSON exportado desde esta escuela.");}
+  finally{e.target.value=""}
+});
+
+render();
+</script></body></html>
