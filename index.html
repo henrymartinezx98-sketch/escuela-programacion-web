@@ -126,7 +126,6 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&
 function save(){try{localStorage.setItem(KEY,JSON.stringify({current,done:[...done],answers}))}catch(e){}updateProgress()}
 function updateProgress(){let p=Math.round(done.size/lessons.length*100);$("#pct").textContent=p+"%";$("#bar").style.width=p+"%";$("#count").textContent=`${done.size} de ${lessons.length} lecciones completadas`}
 function toast(t){$("#toast").textContent=t;$("#toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").style.display="none",1800)}
-function 
 function nav() {
   let index = 0;
 
@@ -167,7 +166,6 @@ $("#nav").addEventListener("click", function (event) {
     go(lessonIndex);
   }
 });
-{let i=0;$("#nav").innerHTML=modules.map((m,mi)=>`<div class="group"><h4>${mi+1}. ${esc(m.title)}</h4>${m.lessons.map(a=>{let j=i++;return `<button class="navitem ${j===current?"active":""} ${done.has(j)?"done":""}" data-j="${j}"><span class="num">${done.has(j)?"✓":j+1}</span>${esc(a[0])}</button>`}).join("")}</div>`).join("");$("#nav").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>go(+b.dataset.j))}
 function route(){$("#route").innerHTML=modules.map((m,i)=>{let ids=lessons.map((l,j)=>l.moduleIndex===i?j:-1).filter(j=>j>=0);return `<div class="routeitem"><span class="dot">${ids.every(j=>done.has(j))?"✓":i+1}</span><div><b>${esc(m.title)}</b><small>${ids.filter(j=>done.has(j)).length} de ${ids.length} lecciones</small></div></div>`}).join("")}
 function render(){let l=lessons[current];$("#crumb").textContent="Inicio / "+l.module;$("#module").textContent="Módulo "+l.moduleNumber;$("#time").textContent=l.project?"20–35 min":"10–14 min";$("#counter").textContent=`Lección ${current+1} de ${lessons.length}`;$("#mark").textContent=done.has(current)?"✓ Lección completada":"✓ Marcar completada";$("#hero").classList.toggle("hidden",current!==0);let out=`<h2>${esc(l.title)}</h2><p>${esc(l.intro)}</p><h3>${l.project?"Proyecto práctico":"Concepto clave"}</h3><p>${esc(l.body)}</p>`;
 if(l.code)out+=`<div class="code"><small>Ejemplo de código</small><button data-copy>Copiar código</button><pre>${esc(l.code.replace(/\\n/g,"\n"))}</pre></div>`;
